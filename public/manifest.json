@@ -1,0 +1,17 @@
+{
+  "name": "Oatmeal — AI Nutrition Companion",
+  "short_name": "Oatmeal",
+  "description": "AI-powered nutrition tracker. Log meals with text, voice, or photo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f9f8",
+  "theme_color": "#db7093",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

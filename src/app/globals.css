@@ -1,26 +1,191 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f9f8;
+  --foreground: #20191b;
+
+  /* Palette tokens */
+  --alabaster-grey: #d8e2dc;
+  --alabaster-grey-100: #26332b;
+  --alabaster-grey-200: #4b6656;
+  --alabaster-grey-300: #739781;
+  --alabaster-grey-400: #a6bdaf;
+  --alabaster-grey-500: #d8e2dc;
+  --alabaster-grey-600: #e1e8e4;
+  --alabaster-grey-700: #e8eeeb;
+  --alabaster-grey-800: #f0f4f1;
+  --alabaster-grey-900: #f7f9f8;
+
+  --powder-petal: #ffe5d9;
+  --powder-petal-100: #5f1e00;
+  --powder-petal-200: #be3c00;
+  --powder-petal-300: #ff651e;
+  --powder-petal-400: #ffa67c;
+  --powder-petal-500: #ffe5d9;
+  --powder-petal-600: #ffebe2;
+  --powder-petal-700: #fff0ea;
+  --powder-petal-800: #fff5f1;
+  --powder-petal-900: #fffaf8;
+
+  --pastel-pink: #ffcad4;
+  --pastel-pink-100: #5c0011;
+  --pastel-pink-200: #b80022;
+  --pastel-pink-300: #ff143f;
+  --pastel-pink-400: #ff708a;
+  --pastel-pink-500: #ffcad4;
+  --pastel-pink-600: #ffd6de;
+  --pastel-pink-700: #ffe0e6;
+  --pastel-pink-800: #ffebee;
+  --pastel-pink-900: #fff5f7;
+
+  --cherry-blossom: #f4acb7;
+  --cherry-blossom-100: #4a0a13;
+  --cherry-blossom-200: #941327;
+  --cherry-blossom-300: #de1d3a;
+  --cherry-blossom-400: #eb6478;
+  --cherry-blossom-500: #f4acb7;
+  --cherry-blossom-600: #f7bec6;
+  --cherry-blossom-700: #f9ced5;
+  --cherry-blossom-800: #fbdfe3;
+  --cherry-blossom-900: #fdeff1;
+
+  --dusty-mauve: #9d8189;
+  --dusty-mauve-100: #20191b;
+  --dusty-mauve-200: #413236;
+  --dusty-mauve-300: #614b51;
+  --dusty-mauve-400: #81636c;
+  --dusty-mauve-500: #9d8189;
+  --dusty-mauve-600: #b19aa0;
+  --dusty-mauve-700: #c4b3b8;
+  --dusty-mauve-800: #d8ccd0;
+  --dusty-mauve-900: #ebe6e7;
+
+  /* shadcn tokens */
+  --radius: 0.625rem;
+  --primary: var(--cherry-blossom-300);
+  --primary-foreground: #ffffff;
+  --secondary: var(--pastel-pink-700);
+  --secondary-foreground: var(--dusty-mauve-100);
+  --muted: var(--alabaster-grey-700);
+  --muted-foreground: var(--dusty-mauve-400);
+  --accent: var(--powder-petal-600);
+  --accent-foreground: var(--dusty-mauve-100);
+  --border: var(--alabaster-grey-600);
+  --ring: var(--cherry-blossom-400);
+  --destructive: #ef4444;
+  --input: var(--alabaster-grey-600);
+  --card: #ffffff;
+  --card-foreground: var(--dusty-mauve-100);
+  --popover: #ffffff;
+  --popover-foreground: var(--dusty-mauve-100);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-alabaster: var(--alabaster-grey);
+  --color-alabaster-100: var(--alabaster-grey-100);
+  --color-alabaster-200: var(--alabaster-grey-200);
+  --color-alabaster-300: var(--alabaster-grey-300);
+  --color-alabaster-400: var(--alabaster-grey-400);
+  --color-alabaster-500: var(--alabaster-grey-500);
+  --color-alabaster-600: var(--alabaster-grey-600);
+  --color-alabaster-700: var(--alabaster-grey-700);
+  --color-alabaster-800: var(--alabaster-grey-800);
+  --color-alabaster-900: var(--alabaster-grey-900);
+
+  --color-powder: var(--powder-petal);
+  --color-powder-100: var(--powder-petal-100);
+  --color-powder-200: var(--powder-petal-200);
+  --color-powder-300: var(--powder-petal-300);
+  --color-powder-400: var(--powder-petal-400);
+  --color-powder-500: var(--powder-petal-500);
+  --color-powder-600: var(--powder-petal-600);
+  --color-powder-700: var(--powder-petal-700);
+  --color-powder-800: var(--powder-petal-800);
+  --color-powder-900: var(--powder-petal-900);
+
+  --color-pink: var(--pastel-pink);
+  --color-pink-100: var(--pastel-pink-100);
+  --color-pink-200: var(--pastel-pink-200);
+  --color-pink-300: var(--pastel-pink-300);
+  --color-pink-400: var(--pastel-pink-400);
+  --color-pink-500: var(--pastel-pink-500);
+  --color-pink-600: var(--pastel-pink-600);
+  --color-pink-700: var(--pastel-pink-700);
+  --color-pink-800: var(--pastel-pink-800);
+  --color-pink-900: var(--pastel-pink-900);
+
+  --color-cherry: var(--cherry-blossom);
+  --color-cherry-100: var(--cherry-blossom-100);
+  --color-cherry-200: var(--cherry-blossom-200);
+  --color-cherry-300: var(--cherry-blossom-300);
+  --color-cherry-400: var(--cherry-blossom-400);
+  --color-cherry-500: var(--cherry-blossom-500);
+  --color-cherry-600: var(--cherry-blossom-600);
+  --color-cherry-700: var(--cherry-blossom-700);
+  --color-cherry-800: var(--cherry-blossom-800);
+  --color-cherry-900: var(--cherry-blossom-900);
+
+  --color-mauve: var(--dusty-mauve);
+  --color-mauve-100: var(--dusty-mauve-100);
+  --color-mauve-200: var(--dusty-mauve-200);
+  --color-mauve-300: var(--dusty-mauve-300);
+  --color-mauve-400: var(--dusty-mauve-400);
+  --color-mauve-500: var(--dusty-mauve-500);
+  --color-mauve-600: var(--dusty-mauve-600);
+  --color-mauve-700: var(--dusty-mauve-700);
+  --color-mauve-800: var(--dusty-mauve-800);
+  --color-mauve-900: var(--dusty-mauve-900);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius));
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Infinite scroll animation for InfiniteMovingCards */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50%));
+  }
+}
+
+.animate-scroll {
+  animation: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
 }
