@@ -25,7 +25,6 @@ import {
   Star,
   TrendingUp,
   Utensils,
-  Zap,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -59,7 +58,7 @@ const storySections: StorySection[] = [
   {
     id: "macros",
     eyebrow: "See The Numbers",
-    title: "Turn every meal into macro clarity.",
+    title: "Always know where you stand.",
     description:
       "Calories, protein, carbs, fat, and fiber stay readable at a glance, so progress feels understandable instead of overwhelming.",
     points: [
@@ -74,7 +73,7 @@ const storySections: StorySection[] = [
   {
     id: "insights",
     eyebrow: "Build Momentum",
-    title: "Spot patterns, not just isolated entries.",
+    title: "See your week, not just today.",
     description:
       "Oatmeal helps you connect your daily behavior to weekly consistency, calorie alignment, and habit momentum.",
     points: [
@@ -246,16 +245,17 @@ function HeroSection() {
         <div className="max-w-2xl text-center lg:text-left">
           <Badge className="rounded-full border-cherry-600/20 bg-white/80 px-4 py-1.5 text-xs font-medium text-cherry-200 shadow-[0_14px_30px_-24px_rgba(244,172,183,0.9)]">
             <Sparkles className="mr-1 size-3" />
-            Designed for calmer nutrition tracking
+            Speak, Snap, Track
           </Badge>
 
           <motion.h1
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-3xl text-[2.8rem] font-semibold leading-[0.95] tracking-[-0.05em] text-mauve-100 sm:text-6xl lg:text-7xl"
+            className="mt-6 max-w-3xl text-[2.8rem] font-semibold leading-[0.95] tracking-tighter text-mauve-100 sm:text-6xl lg:text-[4rem]"
           >
-            Nutrition tracking that feels beautifully easy to keep up with.
+            Nutrition tracking
+            <br /> you&apos;ll actually stick to.
           </motion.h1>
 
           <motion.p
@@ -264,9 +264,8 @@ function HeroSection() {
             transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto mt-6 max-w-xl text-base leading-7 text-mauve-300 sm:text-lg lg:mx-0"
           >
-            Oatmeal helps you log meals with text, voice, or photos, track
-            macros with clarity, and build healthier consistency without adding
-            noise to your day.
+            Log meals by typing, talking, or snapping a photo. Track macros at a
+            glance. Build habits that last.
           </motion.p>
 
           <motion.div
@@ -290,7 +289,7 @@ function HeroSection() {
               duration: 0.7,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-8 grid gap-4 sm:grid-cols-3"
+            className="mt-8 grid gap-4 sm:grid-cols-3 hidden"
           >
             {[
               ["50K+", "active users"],
@@ -342,7 +341,7 @@ function HeroVisual() {
   }
 
   return (
-    <div className="relative flex min-h-[26rem] items-center justify-center sm:min-h-[30rem] lg:min-h-[34rem]">
+    <div className="relative flex min-h-104 items-center justify-center sm:min-h-120 lg:min-h-136 md:-skew-4">
       <motion.div
         animate={
           reduceMotion
@@ -352,7 +351,7 @@ function HeroVisual() {
               }
         }
         transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-2 top-12 hidden z-10 rounded-[1.4rem] border border-white/75 bg-white/80 p-4 shadow-[0_30px_60px_-40px_rgba(32,25,27,0.55)] backdrop-blur-sm md:block"
+        className="absolute left-2 top-12 hidden z-10 pointer-events-none rounded-[1.4rem] border border-white/75 bg-white/80 p-4 shadow-[0_30px_60px_-40px_rgba(32,25,27,0.55)] backdrop-blur-sm md:block"
       >
         <div className="flex items-center gap-3">
           <div className="rounded-2xl bg-powder-800 p-2 text-cherry-300">
@@ -374,7 +373,7 @@ function HeroVisual() {
               }
         }
         transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-8 right-0 hidden w-52 z-10 rounded-[1.5rem] border border-white/75 bg-white/85 p-4 shadow-[0_28px_60px_-40px_rgba(32,25,27,0.55)] backdrop-blur-sm md:block"
+        className="absolute bottom-8 right-0 hidden w-52 z-10 pointer-events-none rounded-[1.5rem] border border-white/75 bg-white/85 p-4 shadow-[0_28px_60px_-40px_rgba(32,25,27,0.55)] backdrop-blur-sm md:block"
       >
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-mauve-400">
@@ -413,9 +412,9 @@ function HeroVisual() {
         <div className="absolute inset-[-2.5rem] rounded-[4rem] bg-[radial-gradient(circle,#f4acb740_0%,#ffe5d950_35%,transparent_72%)] blur-3xl" />
         <div className="absolute inset-x-12 bottom-[-2rem] h-20 rounded-full bg-mauve-100/20 blur-3xl" />
         <PhoneShell>
-          <div className="relative h-full w-full overflow-hidden rounded-[2.4rem] bg-[linear-gradient(180deg,#fffaf8_0%,#fff5f7_55%,#ffffff_100%)]">
+          <div className="relative h-full w-full overflow-hidden">
             <Image
-              src="/screenshots/splash.png"
+              src="/screenshots/home.jpg"
               alt="Oatmeal app preview"
               fill
               priority
@@ -472,8 +471,8 @@ function StorySectionBlock({
         initial={{ opacity: 0.35, y: 24 }}
         animate={{ opacity: isActive ? 1 : 0.5, y: 0 }}
         transition={{ duration: 0.45 }}
-        style={{ backgroundImage: section.background }}
-        className="rounded-[1.75rem] border border-white/70 p-6 shadow-[0_32px_80px_-56px_rgba(32,25,27,0.55)] backdrop-blur-sm sm:p-7 lg:rounded-[2rem] lg:p-9"
+        // style={{ backgroundImage: section.background }}
+        className="rounded-[1.75rem] border border-white/70 bg-accent p-6 backdrop-blur-sm sm:p-7 lg:rounded-4xl lg:p-9"
       >
         <div className="text-xs font-medium uppercase tracking-[0.24em] text-cherry-200">
           {String(index + 1).padStart(2, "0")} / {section.eyebrow}
@@ -584,7 +583,7 @@ function AppStorySection() {
             Scroll the experience
           </Badge>
           <h2 className="mt-5 text-[2.35rem] font-semibold tracking-[-0.05em] text-mauve-100 sm:text-5xl">
-            A landing page that moves with the product story.
+            See how Oatmeal works — in motion.
           </h2>
           <p className="mt-4 text-base leading-7 text-mauve-300">
             Each section highlights a different part of Oatmeal while the phone
@@ -615,305 +614,105 @@ function AppStorySection() {
   );
 }
 
+const screenShotMap: Record<StorySection["screen"], string> = {
+  capture: "/screenshots/home.jpg",
+  macros: "/screenshots/dashboard.jpg",
+  insights: "/screenshots/streaks.webp",
+  coach: "/screenshots/weekly_report.jpg",
+};
+
 function PhoneScreen({ screen }: { screen: StorySection["screen"] }) {
-  if (screen === "capture") return <CaptureScreen />;
-  if (screen === "macros") return <MacrosScreen />;
-  if (screen === "insights") return <InsightsScreen />;
-  return <CoachScreen />;
-}
-
-function PhoneTopBar() {
   return (
-    <div className="flex items-center justify-between px-5 pb-3 pt-5 text-[11px] font-medium text-mauve-300">
-      <span>9:41</span>
-      <div className="flex items-center gap-1.5">
-        <span className="h-2.5 w-4 rounded-sm border border-current" />
-        <span className="h-2.5 w-2.5 rounded-full bg-current" />
-      </div>
+    <div className="relative h-full w-full">
+      <Image
+        src={screenShotMap[screen]}
+        alt={`Oatmeal ${screen} screen`}
+        fill
+        className="object-cover object-top"
+      />
     </div>
   );
 }
 
-function CaptureScreen() {
+function ScreenshotShowcase() {
+  const screens = [
+    {
+      src: "/screenshots/streaks.webp",
+      label: "Streaks",
+      description: "Track your logging consistency and weekly goal progress.",
+    },
+    {
+      src: "/screenshots/levels_and_stickers.jpg",
+      label: "Levels & Stickers",
+      description: "Earn rewards and unlock stickers as you build habits.",
+    },
+    {
+      src: "/screenshots/weekly_report.jpg",
+      label: "Weekly Coaching",
+      description: "Get a personalised AI report with wins and action steps.",
+    },
+    {
+      src: "/screenshots/profile.jpg",
+      label: "Profile",
+      description: "Manage your plan, settings, and appearance in one place.",
+    },
+  ];
+
   return (
-    <div className="h-full bg-[linear-gradient(180deg,#fff8f5_0%,#fff6f8_100%)] text-mauve-100">
-      <PhoneTopBar />
-      <div className="px-4 sm:px-5">
-        <div className="rounded-[1.6rem] bg-white/90 p-4 shadow-[0_18px_40px_-30px_rgba(32,25,27,0.55)]">
-          <div className="flex items-start justify-between">
-            <div>
-              <div className="text-xs uppercase tracking-[0.22em] text-mauve-400">
-                Today
-              </div>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">
-                Log your lunch
-              </h3>
-            </div>
-            <div className="rounded-2xl bg-powder-900 p-2 text-cherry-300">
-              <Camera className="size-4" />
-            </div>
-          </div>
-          <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
-            {[
-              { Icon: Camera, label: "Photo" },
-              { Icon: Mic, label: "Voice" },
-              { Icon: Utensils, label: "Text" },
-            ].map(({ Icon, label }) => (
-              <div
-                key={label}
-                className="rounded-2xl border border-powder-500 bg-powder-900/70 px-3 py-3 text-center"
-              >
-                <Icon className="mx-auto size-4 text-cherry-300" />
-                <div className="mt-2 font-medium text-mauve-200">{label}</div>
-              </div>
-            ))}
-          </div>
+    <section className="overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <Badge className="rounded-full border-cherry-600/20 bg-white px-4 py-1.5 text-xs font-medium text-cherry-200">
+            Every screen, considered
+          </Badge>
+          <h2 className="mt-5 text-[2.35rem] font-semibold tracking-[-0.05em] text-mauve-100 sm:text-5xl">
+            Built for how you actually live.
+          </h2>
+          <p className="mt-4 text-base leading-7 text-mauve-300">
+            From streaks to weekly coaching, every part of Oatmeal is designed
+            to keep you informed, motivated, and in control.
+          </p>
         </div>
 
-        <div className="mt-4 rounded-[1.7rem] bg-mauve-100 p-4 text-white shadow-[0_20px_40px_-30px_rgba(32,25,27,0.75)]">
-          <div className="flex items-center justify-between text-xs text-white/70">
-            <span>Recent meal</span>
-            <span>2 min ago</span>
-          </div>
-          <div className="mt-3 text-lg font-medium">Chicken rice bowl</div>
-          <div className="mt-4 flex flex-wrap gap-2 text-xs">
-            {["520 cal", "38g protein", "44g carbs", "18g fat"].map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full bg-white/12 px-3 py-1.5 text-white/90"
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-3">
-          {[
-            ["Breakfast", "Greek yogurt + berries", "410 cal"],
-            ["Snack", "Protein shake", "220 cal"],
-          ].map(([label, meal, calories]) => (
-            <div
-              key={label}
-              className="rounded-[1.35rem] border border-white/80 bg-white/88 p-4 shadow-[0_16px_32px_-28px_rgba(32,25,27,0.45)]"
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:mt-16">
+          {screens.map((item, index) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{
+                delay: index * 0.08,
+                duration: 0.55,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex flex-col items-center gap-5"
             >
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-mauve-400">
-                    {label}
+              <div className="relative w-full max-w-[13rem] mx-auto">
+                <PhoneShell>
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={item.src}
+                      alt={`Oatmeal ${item.label} screen`}
+                      fill
+                      className="object-cover object-top"
+                    />
                   </div>
-                  <div className="mt-1 text-sm font-medium text-mauve-100">
-                    {meal}
-                  </div>
+                </PhoneShell>
+              </div>
+              <div className="text-center">
+                <div className="text-base font-semibold tracking-tight text-mauve-100">
+                  {item.label}
                 </div>
-                <div className="text-sm text-cherry-200">{calories}</div>
+                <p className="mt-1.5 text-sm leading-6 text-mauve-400">
+                  {item.description}
+                </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-
-function MacrosScreen() {
-  return (
-    <div className="h-full bg-[linear-gradient(180deg,#fff5f7_0%,#fffdfc_100%)] text-mauve-100">
-      <PhoneTopBar />
-      <div className="px-4 pb-5 sm:px-5">
-        <div className="rounded-[1.8rem] bg-white/92 p-5 shadow-[0_18px_42px_-28px_rgba(32,25,27,0.5)]">
-          <div className="text-xs uppercase tracking-[0.22em] text-mauve-400">
-            Daily overview
-          </div>
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <div>
-              <div className="text-3xl font-semibold tracking-tight text-mauve-100 sm:text-4xl">
-                1,420
-              </div>
-              <div className="text-sm text-mauve-400">of 2,100 calories</div>
-            </div>
-            <MacroRing />
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-3">
-          {[
-            {
-              label: "Protein",
-              value: "82g",
-              width: "74%",
-              gradient: "linear-gradient(90deg, #f4acb7 0%, #eb6478 100%)",
-            },
-            {
-              label: "Carbs",
-              value: "145g",
-              width: "61%",
-              gradient: "linear-gradient(90deg, #ffe5d9 0%, #ffa67c 100%)",
-            },
-            {
-              label: "Fat",
-              value: "48g",
-              width: "69%",
-              gradient: "linear-gradient(90deg, #ffcad4 0%, #ff708a 100%)",
-            },
-            {
-              label: "Fiber",
-              value: "24g",
-              width: "60%",
-              gradient: "linear-gradient(90deg, #a6bdaf 0%, #739781 100%)",
-            },
-          ].map(({ label, value, width, gradient }) => (
-            <div
-              key={label}
-              className="rounded-[1.4rem] border border-white/80 bg-white/90 p-4"
-            >
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium text-mauve-100">{label}</span>
-                <span className="text-mauve-300">{value}</span>
-              </div>
-              <div className="mt-3 h-2.5 rounded-full bg-alabaster-700">
-                <div
-                  className="h-2.5 rounded-full"
-                  style={{ backgroundImage: gradient, width }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MacroRing() {
-  return (
-    <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[conic-gradient(#f4acb7_0_68%,#ffe5d9_68%_100%)] p-2 sm:h-24 sm:w-24">
-      <div className="absolute inset-2 rounded-full bg-white" />
-      <div className="relative text-center">
-        <div className="text-lg font-semibold text-mauve-100">68%</div>
-        <div className="text-[10px] uppercase tracking-[0.18em] text-mauve-400">
-          target
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function InsightsScreen() {
-  return (
-    <div className="h-full bg-[linear-gradient(180deg,#ffffff_0%,#f7f9f8_100%)] text-mauve-100">
-      <PhoneTopBar />
-      <div className="px-4 pb-6 sm:px-5">
-        <div className="rounded-[1.7rem] bg-mauve-100 p-5 text-white shadow-[0_22px_44px_-30px_rgba(32,25,27,0.7)]">
-          <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-white/65">
-            <span>Consistency</span>
-            <Zap className="size-4" />
-          </div>
-          <div className="mt-3 text-3xl font-semibold tracking-tight">87</div>
-          <div className="text-sm text-white/75">weekly nutrition score</div>
-
-          <div className="mt-5 grid grid-cols-7 items-end gap-2">
-            {[42, 66, 58, 81, 74, 88, 69].map((height, index) => (
-              <div key={height} className="space-y-2 text-center text-[10px]">
-                <div
-                  className={`rounded-full bg-gradient-to-t ${
-                    index > 4
-                      ? "from-powder-300 to-cherry-300"
-                      : "from-white/30 to-white/65"
-                  }`}
-                  style={{ height: `${height}px` }}
-                />
-                <span className="text-white/55">
-                  {["M", "T", "W", "T", "F", "S", "S"][index]}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-3">
-          <div className="rounded-[1.4rem] border border-white/80 bg-white/95 p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-mauve-100">
-                Calorie alignment
-              </span>
-              <span className="text-sm text-cherry-200">On track</span>
-            </div>
-            <div className="mt-3 h-2 rounded-full bg-alabaster-700">
-              <div className="h-2 w-[78%] rounded-full bg-gradient-to-r from-cherry-300 to-powder-300" />
-            </div>
-          </div>
-
-          <div className="rounded-[1.4rem] border border-white/80 bg-white/95 p-4">
-            <div className="text-sm font-medium text-mauve-100">
-              Weekly pattern
-            </div>
-            <p className="mt-2 text-sm leading-6 text-mauve-400">
-              Protein stayed strong on workout days. Dinner calories were most
-              consistent this week.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CoachScreen() {
-  return (
-    <div className="h-full bg-[linear-gradient(180deg,#fffaf8_0%,#fff4f7_100%)] text-mauve-100">
-      <PhoneTopBar />
-      <div className="px-4 pb-6 sm:px-5">
-        <div className="rounded-[1.75rem] bg-white/95 p-4 shadow-[0_20px_48px_-28px_rgba(32,25,27,0.45)]">
-          <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-cherry-800 p-2 text-cherry-300">
-              <Sparkles className="size-4" />
-            </div>
-            <div>
-              <div className="text-sm font-medium text-mauve-100">
-                Oatmeal AI
-              </div>
-              <div className="text-xs text-mauve-400">
-                Context-aware nutrition support
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-4 space-y-3">
-          <div className="max-w-[82%] rounded-[1.5rem] rounded-bl-md bg-white px-4 py-3 text-sm leading-6 text-mauve-300 shadow-[0_18px_36px_-30px_rgba(32,25,27,0.45)]">
-            You are trending under protein this afternoon. Want dinner ideas
-            that fit the rest of your macros?
-          </div>
-          <div className="ml-auto max-w-[78%] rounded-[1.5rem] rounded-br-md bg-cherry-300 px-4 py-3 text-sm leading-6 text-white shadow-[0_18px_36px_-30px_rgba(244,172,183,0.85)]">
-            Yes, something quick and high protein.
-          </div>
-          <div className="max-w-[84%] rounded-[1.5rem] rounded-bl-md bg-white px-4 py-3 text-sm leading-6 text-mauve-300 shadow-[0_18px_36px_-30px_rgba(32,25,27,0.45)]">
-            Try a salmon rice bowl or Greek yogurt parfait. Both keep dinner
-            simple and support your daily target.
-          </div>
-        </div>
-
-        <div className="mt-5 rounded-[1.5rem] bg-mauve-100 p-4 text-white">
-          <div className="text-xs uppercase tracking-[0.2em] text-white/65">
-            Helpful today
-          </div>
-          <div className="mt-3 grid gap-2">
-            {[
-              "Protein-focused dinner ideas",
-              "Adjust tomorrow's calorie goal",
-            ].map((item) => (
-              <div
-                key={item}
-                className="rounded-2xl bg-white/10 px-3 py-3 text-sm"
-              >
-                {item}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }
 
@@ -925,17 +724,17 @@ function FeaturesSection() {
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end lg:gap-10">
-          <div>
+          <div className="self-start">
             <Badge className="rounded-full border-cherry-600/20 bg-white px-4 py-1.5 text-xs font-medium text-cherry-200">
               Feature architecture
             </Badge>
             <h2 className="mt-5 max-w-lg text-[2.3rem] font-semibold tracking-[-0.05em] text-mauve-100 sm:text-5xl">
-              Premium structure, still grounded in your product.
+              Everything you need. Nothing you don&apos;t.
             </h2>
             <p className="mt-4 max-w-md text-base leading-7 text-mauve-300">
-              The redesign focuses on clarity, stronger visual rhythm, and more
-              intentional hierarchy so visitors understand Oatmeal faster and
-              feel the product quality earlier.
+              Oatmeal helps you log meals with text, voice, or photos, track
+              macros with clarity, and build healthier consistency without
+              adding noise to your day.
             </p>
           </div>
 
@@ -977,10 +776,10 @@ function ProofSection() {
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="rounded-[1.75rem] border border-white/80 bg-mauve-100 p-6 text-white shadow-[0_34px_80px_-52px_rgba(32,25,27,0.7)] sm:p-8 lg:rounded-[2rem] lg:p-10">
             <div className="text-xs uppercase tracking-[0.24em] text-white/55">
-              Why it converts better
+              What users love most.
             </div>
             <h2 className="mt-5 text-[1.95rem] font-semibold tracking-[-0.04em] sm:text-4xl">
-              Cleaner UX makes the product promise easier to trust.
+              Cleaner UX makes the product promise easier to use.
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
@@ -1034,20 +833,20 @@ function DownloadSection() {
       className="px-4 pb-16 pt-6 sm:px-6 sm:pb-20 lg:px-8 lg:pb-28"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[1.9rem] border border-white/80 bg-[linear-gradient(135deg,#9d8189_0%,#f4acb7_48%,#ffe5d9_100%)] p-6 shadow-[0_38px_100px_-54px_rgba(32,25,27,0.7)] sm:p-8 lg:rounded-[2.25rem] lg:p-12">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.45),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.22),transparent_28%)]" />
+        <div className="relative overflow-hidden rounded-[1.9rem] border border-white/80 bg-[linear-gradient(135deg,#9d8189_0%,#f4acb7_48%,#ffe5d9_100%)] p-6  sm:p-8 lg:rounded-[2.25rem] lg:p-12">
+          <div className="pointer-events-none absolute inset-0 bg-primary" />
           <div className="relative grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
             <div className="max-w-xl">
               <Badge className="rounded-full border-white/20 bg-white/12 px-4 py-1.5 text-xs font-medium text-white">
-                Ready to launch
+                Start tracking.
               </Badge>
               <h2 className="mt-5 text-[2.35rem] font-semibold tracking-[-0.05em] text-white sm:text-5xl">
-                A more polished first impression for Oatmeal.
+                Feel the difference in a week.
               </h2>
               <p className="mt-4 text-base leading-7 text-white/80">
-                The new landing experience leans into your existing palette,
-                sharpens the product story, and gives the phone mockup a more
-                cinematic role throughout the scroll.
+                Log meals the way life actually happens. Type it, say it, or
+                snap it. Oatmeal keeps meal logging quick enough to stay
+                consistent on busy days.
               </p>
               <div className="mt-8">
                 <AppStoreButtons compact />
@@ -1067,8 +866,8 @@ function DownloadSection() {
                 <PhoneShell>
                   <div className="relative h-full w-full overflow-hidden rounded-[2.25rem] bg-white">
                     <Image
-                      src="/screenshots/splash.png"
-                      alt="Oatmeal app splash screen"
+                      src="/screenshots/dashboard.jpg"
+                      alt="Oatmeal app dashboard screen"
                       fill
                       className="object-cover object-top"
                     />
@@ -1122,6 +921,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <AppStorySection />
+      <ScreenshotShowcase />
       <FeaturesSection />
       <ProofSection />
       <DownloadSection />
